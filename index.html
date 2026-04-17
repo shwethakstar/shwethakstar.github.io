@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shwetha Koushik – Applied Scientist</title>
+<style>
+  :root {
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --coral: #993C1D;
+    --coral-light: #FAECE7;
+    --blue: #185FA5;
+    --blue-light: #E6F1FB;
+    --gray: #444441;
+    --gray-light: #F1EFE8;
+    --text: #1a1a18;
+    --text-muted: #5f5e5a;
+    --border: rgba(0,0,0,0.08);
+    --bg: #ffffff;
+    --bg2: #f8f7f4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .nav-name { font-weight: 600; font-size: 15px; color: var(--purple); }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color .15s; }
+  .nav-links a:hover { color: var(--purple); }
+
+  /* HERO */
+  .hero { max-width: 860px; margin: 0 auto; padding: 5rem 2rem 4rem; }
+  .hero-tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 12px; border-radius: 20px; background: var(--purple-light); color: var(--purple); margin-bottom: 1.25rem; letter-spacing: .04em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.15; margin-bottom: 1rem; }
+  .hero h1 span { color: var(--purple); }
+  .hero-sub { font-size: 1.05rem; color: var(--text-muted); max-width: 620px; line-height: 1.75; margin-bottom: 2rem; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
+  .pill { font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; transition: all .15s; cursor: pointer; border: none; }
+  .btn-primary { background: var(--purple); color: #fff; }
+  .btn-primary:hover { background: #3C3489; }
+  .btn-outline { background: transparent; color: var(--purple); border: 1.5px solid var(--purple); }
+  .btn-outline:hover { background: var(--purple-light); }
+
+  /* STATS */
+  .stats { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .stats-inner { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; }
+  .stat { text-align: center; }
+  .stat-val { font-size: 2rem; font-weight: 700; color: var(--purple); line-height: 1; margin-bottom: 4px; }
+  .stat-lbl { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+  /* SECTIONS */
+  section { max-width: 860px; margin: 0 auto; padding: 4rem 2rem; }
+  .section-tag { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--purple); margin-bottom: .5rem; }
+  .section-title { font-size: 1.6rem; font-weight: 700; margin-bottom: 2rem; }
+
+  /* RESEARCH CARDS */
+  .cards { display: flex; flex-direction: column; gap: 16px; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; background: var(--bg); transition: box-shadow .15s, border-color .15s; }
+  .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); border-color: rgba(83,74,183,0.2); }
+  .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .card-title { font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .card-date { font-size: 11px; color: var(--text-muted); white-space: nowrap; margin-top: 2px; flex-shrink: 0; }
+  .card-body { font-size: 13.5px; color: var(--text-muted); line-height: 1.75; margin-bottom: 12px; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 11px; font-weight: 500; padding: 2px 10px; border-radius: 8px; }
+  .results { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .result-badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; background: var(--teal-light); color: var(--teal); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .skill-group { background: var(--bg2); border-radius: 10px; padding: 16px 18px; }
+  .skill-group-title { font-size: 12px; font-weight: 600; color: var(--purple); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 10px; }
+  .skill-list { font-size: 13px; color: var(--text-muted); line-height: 1.9; }
+
+  /* EXPERIENCE */
+  .timeline { display: flex; flex-direction: column; gap: 20px; }
+  .tl-item { display: flex; gap: 16px; }
+  .tl-dot-col { display: flex; flex-direction: column; align-items: center; }
+  .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--purple); flex-shrink: 0; margin-top: 5px; }
+  .tl-line { width: 1px; background: var(--border); flex: 1; margin-top: 4px; }
+  .tl-content { padding-bottom: 8px; flex: 1; }
+  .tl-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .tl-org { font-size: 13px; color: var(--purple); margin-bottom: 2px; }
+  .tl-date { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+  .tl-body { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* PUBLICATIONS */
+  .pub { border-left: 3px solid var(--purple); padding: 12px 16px; margin-bottom: 14px; background: var(--purple-light); border-radius: 0 8px 8px 0; }
+  .pub-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; line-height: 1.4; }
+  .pub-meta { font-size: 12px; color: var(--text-muted); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .contact-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; color: var(--text); transition: all .15s; }
+  .contact-card:hover { border-color: var(--purple); background: var(--purple-light); }
+  .contact-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .contact-label { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+  .contact-val { font-size: 13px; font-weight: 500; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-size: 12px; color: var(--text-muted); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Shwetha Koushik</span>
+  <div class="nav-links">
+    <a href="#research">Research</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Applied Scientist · PhD Candidate</div>
+  <h1>Surfacing rare signals.<br><span>At scale.</span></h1>
+  <p class="hero-sub">I build ML systems that detect rare, high-value behavioral signals in large interaction networks under extreme class imbalance — with applications to fraud detection, recommendation, and resource-constrained decision systems.</p>
+  <div class="hero-pills">
+    <span class="pill" style="background:var(--purple-light);color:var(--purple)">Imbalanced Learning</span>
+    <span class="pill" style="background:var(--teal-light);color:var(--teal)">Causal Uplift Modeling</span>
+    <span class="pill" style="background:var(--amber-light);color:var(--amber)">Temporal Graph Networks</span>
+    <span class="pill" style="background:var(--coral-light);color:var(--coral)">Fraud Detection</span>
+    <span class="pill" style="background:var(--blue-light);color:var(--blue)">Explainable ML</span>
+  </div>
+  <div class="hero-cta">
+    <a href="mailto:shwetha.msrikanta@gmail.com" class="btn btn-primary">Get in touch</a>
+    <a href="https://linkedin.com/in/shwetha-koushik" class="btn btn-outline" target="_blank">LinkedIn</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-val">65%</div><div class="stat-lbl">accuracy boost from<br>network features</div></div>
+    <div class="stat"><div class="stat-val">51–77%</div><div class="stat-lbl">ranking lift over<br>MSE baseline</div></div>
+    <div class="stat"><div class="stat-val">+2.07</div><div class="stat-lbl">top-decile<br>causal uplift</div></div>
+    <div class="stat"><div class="stat-val">1M+</div><div class="stat-lbl">interaction records<br>processed</div></div>
+    <div class="stat"><div class="stat-val">4</div><div class="stat-lbl">peer-reviewed<br>publications</div></div>
+    <div class="stat"><div class="stat-val">38</div><div class="stat-lbl">total<br>citations</div></div>
+    <div class="stat"><div class="stat-val">3.8</div><div class="stat-lbl">PhD GPA<br>Syracuse University</div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-tag">Research</div>
+  <div class="section-title">Selected projects</div>
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Rarity-Weighted Feature-Aware Adaptive Focal Loss (R-FAAL)</div>
+        <div class="card-date">05/2025 – Present</div>
+      </div>
+      <div class="card-body">Novel regression objective redesigning gradient allocation toward rare, high-value behavioral signals in long-tailed distributions — where standard loss functions fail by design. Combined with temporal graph features and causal uplift modeling to form a complete intervention targeting framework.</div>
+      <div class="results">
+        <span class="result-badge">+65% accuracy from graph features</span>
+        <span class="result-badge">+51–77% ranking lift over MSE</span>
+        <span class="result-badge">4/5 yearly splits outperform baseline</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag" style="background:var(--purple-light);color:var(--purple)">Focal Loss</span>
+        <span class="tag" style="background:var(--teal-light);color:var(--teal)">Imbalanced Learning</span>
+        <span class="tag" style="background:var(--amber-light);color:var(--amber)">XGBoost · LSTM</span>
+        <span class="tag" style="background:var(--blue-light);color:var(--blue)">Integrated Gradients</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Causal Uplift Modeling with GraphSAGE Baseline</div>
+        <div class="card-date">05/2025 – Present</div>
+      </div>
+      <div class="card-body">T-learner / S-learner uplift framework segmenting donors into Persuadables, Sure Things, Lost Causes, and Sleeping Dogs. GraphSAGE node embeddings serve as the causal baseline — replacing hand-engineered features to control for network confounding. Revealed that contacting Sleeping Dog donors caused a −2.8 reduction in giving despite reasonable predicted scores.</div>
+      <div class="results">
+        <span class="result-badge">Top-decile uplift +2.07</span>
+        <span class="result-badge">Bottom-decile −2.8</span>
+        <span class="result-badge">Correct directional ordering across deciles</span>
+      </div>
+      <div class="card-tags">
+        <span class="tag" style="background:var(--purple-light);color:var(--purple)">Causal ML</span>
+        <span class="tag" style="background:var(--teal-light);color:var(--teal)">GraphSAGE</span>
+        <span class="tag" style="background:var(--amber-light);color:var(--amber)">Uplift Modeling</span>
+        <span class="tag" style="background:var(--coral-light);color:var(--coral)">T-learner · S-learner</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Donation Forecasting using Deep Temporal and Network Models</div>
+        <div class="card-date">02/2024 – 05/2025</div>
+      </div>
+      <div class="card-body">Co-attendance modeling framework distinguishing peer influence vs. homophily through causal baselines and randomized network comparisons. Identified short- vs. long-term threshold dynamics — entropy and exposure diversity dominate short-term; inequality and concentrated influence dominate long-term. Estimated heterogeneous treatment effects (HTE) across donor segments using doubly robust estimation.</div>
+      <div class="card-tags">
+        <span class="tag" style="background:var(--purple-light);color:var(--purple)">Cox PH Survival Analysis</span>
+        <span class="tag" style="background:var(--teal-light);color:var(--teal)">HTE Estimation</span>
+        <span class="tag" style="background:var(--amber-light);color:var(--amber)">Network Science</span>
+        <span class="tag" style="background:var(--blue-light);color:var(--blue)">LSTM</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Predicting Donor Behavior Using Co-Attendance Networks</div>
+        <div class="card-date">01/2023 – 02/2024</div>
+      </div>
+      <div class="card-body">LSTM-based time series model forecasting donation amounts using co-attendance frequency and temporal donor behavior. Incorporated network topology features — centrality, community structure — to model peer influence and social exposure. Applied fuzzy logic membership functions to capture gradual transitions between engagement states that hard binary cutoffs misrepresent.</div>
+      <div class="card-tags">
+        <span class="tag" style="background:var(--purple-light);color:var(--purple)">LSTM</span>
+        <span class="tag" style="background:var(--teal-light);color:var(--teal)">Network Analysis</span>
+        <span class="tag" style="background:var(--amber-light);color:var(--amber)">Fuzzy Logic</span>
+        <span class="tag" style="background:var(--gray-light);color:var(--gray)">Clustering</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">Expertise</div>
+  <div class="section-title">Technical skills</div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Core ML</div>
+      <div class="skill-list">Imbalanced learning<br>Ranking & recommendation<br>Temporal modeling (LSTM)<br>Survival analysis<br>Causal inference<br>Uplift modeling</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Deep Learning</div>
+      <div class="skill-list">PyTorch · TensorFlow<br>XGBoost · Keras<br>HuggingFace<br>GraphSAGE · GNNs<br>Focal loss design<br>Transformer architectures</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Causal & Explainability</div>
+      <div class="skill-list">CausalML · DoWhy · EconML<br>T-learner · S-learner<br>Propensity score matching<br>Integrated Gradients<br>SHAP · TreeSHAP<br>Fuzzy logic systems</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Graph & Network</div>
+      <div class="skill-list">NetworkX<br>GraphSAGE · GAT · GCN<br>Community detection<br>Centrality metrics<br>Temporal graph features<br>Causal network baselines</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-list">Python · R<br>C · C++ · Java<br>SQL · Bash</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">ML Ops & Cloud</div>
+      <div class="skill-list">AWS (EC2, S3, SageMaker)<br>Docker · Git · Jenkins<br>LangChain (RAG)<br>REST APIs<br>MongoDB · SQL</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">Experience</div>
+  <div class="section-title">Work history</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Graduate Research Assistant – Advancement Analytics</div>
+        <div class="tl-org">Syracuse University</div>
+        <div class="tl-date">08/2023 – Present · United States</div>
+        <div class="tl-body">Engineered temporal network features and scalable pipelines over 1M+ interaction records. Achieved ~15% relative AUC gains by reframing prediction as a ranking and targeting task. Contributed to 2 peer-reviewed publications.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">AWS She Builds Mentorship Program – Cohort Member</div>
+        <div class="tl-org">Amazon</div>
+        <div class="tl-date">09/2025 – 12/2025 · United States</div>
+        <div class="tl-body">Selected for global leadership program. Prototyping end-to-end SageMaker + Bedrock pipeline for deploying retrieval-augmented models with real-time inference.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Software Engineer</div>
+        <div class="tl-org">Thermo Fisher Scientific</div>
+        <div class="tl-date">06/2018 – 07/2019 · India</div>
+        <div class="tl-body">Developed scalable full-stack modules for the Ion Reporter genomic analysis platform, improving data throughput by 35%. Reduced post-release issues by 25% through peer code review sessions.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot-col"><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">R&D Intern</div>
+        <div class="tl-org">VMware</div>
+        <div class="tl-date">01/2018 – 06/2018 · India</div>
+        <div class="tl-body">Improved memory footprint for SAP HANA workloads by 18% through kernel memory allocation optimization in C/C++. Increased memory management subsystem stability by 30%.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-tag">Research Output</div>
+  <div class="section-title">Publications</div>
+
+  <div class="pub">
+    <div class="pub-title">Fairness of Information Flow in Social Networks</div>
+    <div class="pub-meta">Jalali, Z. S., Chen, Q., Srikanta, S. M., Wang, W., Kim, M., Raghavan, H., et al. (2023) · ACM Transactions on Knowledge Discovery from Data, 17(6), 1–26 · Cited by 13</div>
+  </div>
+
+  <div class="pub">
+    <div class="pub-title">Predicting Donor Behavior Using the Dynamics of Event Co-Attendance Networks</div>
+    <div class="pub-meta">Srikanta, S. K., Pierce, K. L., Introne, J. E., Mohan, C. K., & Soundarajan, S. (2024) · Social Network Analysis and Mining Applications in Healthcare and Anomaly Detection (pp. 137–160) · Springer Nature Switzerland</div>
+  </div>
+
+  <div class="pub">
+    <div class="pub-title">Structure and Dynamics of a Charitable Donor Co-Attendance Network</div>
+    <div class="pub-meta">Srikanta, S. K. M., Pierce, K. L., Introne, J. E., Mohan, C. K., & Soundarajan, S. (2023) · Proceedings of the International Conference on Advances in Social Networks Analysis and Mining (pp. 514–521) · Cited by 1</div>
+  </div>
+
+  <div class="pub">
+    <div class="pub-title">Navigation through Eye-Tracking for Human–Computer Interface</div>
+    <div class="pub-meta">Lakshmi Pavani, M., Bhanu Prakash, A. V., Shwetha Koushik, M. S., Amudha, J., et al. (2018) · Information and Communication Technology for Intelligent Systems · Cited by 24</div>
+  </div>
+
+  <div style="margin-top:1.5rem;padding:16px 18px;background:var(--bg2);border-radius:10px;font-size:13px;color:var(--text-muted);line-height:1.7">
+    <strong style="color:var(--text)">Dissertation Committee:</strong> Dr. Sucheta Soundarajan (Advisor) · Dr. Chilukuri Mohan · Dr. Paulo A Shakarian (EECS, Syracuse) · Dr. Joshua Introne (School of Information Studies, Syracuse)
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get in touch</div>
+  <div class="section-title">Contact</div>
+  <div class="contact-grid">
+    <a href="mailto:shwetha.msrikanta@gmail.com" class="contact-card">
+      <div class="contact-icon" style="background:var(--purple-light)">✉</div>
+      <div><div class="contact-label">Email</div><div class="contact-val">shwetha.msrikanta@gmail.com</div></div>
+    </a>
+    <a href="https://linkedin.com/in/shwetha-koushik" target="_blank" class="contact-card">
+      <div class="contact-icon" style="background:var(--blue-light)">in</div>
+      <div><div class="contact-label">LinkedIn</div><div class="contact-val">shwetha-koushik</div></div>
+    </a>
+    <div class="contact-card">
+      <div class="contact-icon" style="background:var(--teal-light)">☏</div>
+      <div><div class="contact-label">Phone</div><div class="contact-val">+1 (315) 952-4248</div></div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon" style="background:var(--amber-light)">🎓</div>
+      <div><div class="contact-label">Institution</div><div class="contact-val">Syracuse University, PhD 2026</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built with care · Shwetha Koushik Manchinahalli Srikanta · Applied Scientist · Syracuse University PhD 2026
+</footer>
+
+</body>
+</html>
